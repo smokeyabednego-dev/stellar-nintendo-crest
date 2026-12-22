@@ -575,3 +575,11 @@ fn test_mint_rewards_old_market_rejected_after_update() {
 }
 
 
+
+
+#[test]
+fn token_error_codes_and_upgrade_delay_are_consistent() {
+    assert_eq!(DEFAULT_UPGRADE_DELAY, 48 * 60 * 60);
+    assert_eq!(TokenError::UnauthorizedCaller as u32, 7);
+    assert_eq!(error_codes::TOKEN_BASE, 200);
+}
